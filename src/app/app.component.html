@@ -7,7 +7,7 @@
 <!-- * * * * * * * to get started with your project! * * * * * * * -->
 <!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
 
-<style>
+<!-- <style>
   :host {
     --bright-blue: oklch(51.01% 0.274 263.83);
     --electric-violet: oklch(53.18% 0.28 296.97);
@@ -322,7 +322,7 @@
       </div>
     </div>
   </div>
-</main>
+</main> -->
 
 <!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
 <!-- * * * * * * * * * * * The content above * * * * * * * * * * * * -->
@@ -333,4 +333,99 @@
 <!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
 
 
-<router-outlet />
+<!-- <router-outlet /> -->
+
+<!--  Angular
+
+doesn't scan all your files and folders
+and automatically register components. you have to inform Angular
+about any components you created and you do that when using a component inside
+of another components template by going to the component in which template you are using
+another component. 
+So in this case the app component,
+because it's the template
+of the app component in which we are using
+another component.
+And you then register that other component
+you wanna use in this component's template.
+And that's done by importing that other component.
+
+So in this case the header component
+from this component's file,
+so header.component without the file extension,
+and then you add it to this imports property,
+which you also find on this app component
+configuration object because this configuration
+in the end works together with this standalone feature
+such that it registers all the things,
+all the standalone components, for example,
+that you wanna use in the template of this app component.
+So you simply pass header component like this
+to this imports array and that now unlocks this component
+for the template of this app component.
+And therefore with this done, if you now save this
+and you have this development server up and running,
+it should automatically reload and re-execute your code.
+Now the error should be gone
+and you should now see that content on the screen,
+but now it's loaded in the way you typically would load
+and render other components by adding them
+to your component tree.-->
+<app-header />
+
+<main>
+  <ul id="users">
+    <!-- using special features to render(loop through) the angular list -->
+    @for (user of users; track user.id){
+      <li>
+        <!-- using the "selected" property, check which user was selected -->
+        <app-user [user]="user" [selected]="user.id === selectedUserId" (select)="onSelectUser($event)" />
+      </li>
+    }
+    <!-- OR -->
+    <!-- <ul>
+      <li *ngFor="let user of users;">
+        <app-user [user]="user" (select)="onSelectUser($event)" />
+      </li>
+    </ul> -->
+
+
+    <!-- <li>
+      <app-user [id]="users[0].id" [avatar]="users[0].avatar" [name]="users[0].name" (select)="onSelectUser(users[0].id)" />
+      <app-user [id]="users[0].id" [avatar]="users[0].avatar" [name]="users[0].name" (select)="onSelectUser($event)" />
+      <app-user [user]="users[0]" (select)="onSelectUser($event)" />
+    </li> -->
+    <!-- <li>
+      <app-user [user]="users[1]" (select)="onSelectUser($event)" />
+    </li>
+    <li>
+      <app-user [user]="users[2]" (select)="onSelectUser($event)" />
+    </li>
+    <li>
+      <app-user [user]="users[3]" (select)="onSelectUser($event)" />
+    </li> -->
+    <!-- <li>
+      <app-user [id]="users[1].id" [avatar]="users[1].avatar" [name]="users[1].name" (select)="onSelectUser($event)" />
+    </li>
+    <li>
+      <app-user [id]="users[2].id" [avatar]="users[2].avatar" [name]="users[2].name" (select)="onSelectUser($event)" />
+    </li>
+    <li>
+      <app-user [id]="users[3].id" [avatar]="users[3].avatar" [name]="users[3].name" (select)="onSelectUser($event)" />
+    </li> -->
+  </ul>
+
+  <!-- <app-tasks [name]="selectedUser ? selectedUser.name : 'Select a user to see their Tasks!'" /> -->
+  <!-- OR -->
+  @if (selectedUser) {
+    <app-tasks [userId]="selectedUser.id" [name]="selectedUser.name" />
+  } @else {
+    <p id="fallback">Select a user to see their Tasks!</p>
+  }
+  <!-- OR(for older versions) -->
+  <!-- <app-tasks *ngIf="selectedUser; else ifFallback" [name]="selectedUser!.name"/>
+  <ng-template #ifFallback>
+    <p id="fallback">Select a user to see their tasks!</p>
+  </ng-template> -->
+  
+</main>

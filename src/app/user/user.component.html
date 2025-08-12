@@ -1,0 +1,17 @@
+<app-card>
+    <!-- <div> -->
+        <!-- the "selected" property here holds true or false and it also check if a user is selected -->
+        <!-- the active CSS class is added to this button if selected is true. -->
+        <button [class.active]="selected" (click)="onSelectUser()" >
+            <!-- <img [src]="'../users/' + selectedUsers.avatar" [alt]="selectedUsers.name" /> -->
+            <!-- OR -->
+            <!-- <img [src]="imagePath" [alt]="selectedUsers.name" />
+            <span>{{selectedUsers.name}}</span> -->
+            <!-- OR Using Signals -->
+            <!-- <img [src]="imagePath()" [alt]="selectedUsers().name" /> -->
+            <!-- <span>{{selectedUsers().name}}</span> -->
+            <img [src]="imagePath" [alt]="user.name" />
+            <span>{{ user.name }}</span>
+        </button>
+    <!-- </div> -->
+</app-card>
